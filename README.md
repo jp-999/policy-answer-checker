@@ -2,6 +2,8 @@
 
 Check a customer support answer against a policy and see the policy wording behind each supported claim. Requires Python 3.10 or newer. It runs locally with the standard library.
 
+[Try the browser demo](https://jp-999.github.io/policy-answer-checker/) with the included examples or paste your own policy and answer.
+
 ## Run it
 
 ```sh

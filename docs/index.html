@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a support answer against the wording in a policy.">
+  <title>Policy Answer Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://github.com/jp-999/policy-answer-checker">View source on GitHub ↗</a>
+      <h1>Policy Answer<br>Checker</h1>
+      <p>See which parts of an answer the policy backs up.</p>
+    </header>
+
+    <section class="editor" aria-label="Checker inputs">
+      <div class="toolbar">
+        <label for="example">Load an example</label>
+        <select id="example">
+          <option value="mixed">Mixed claims</option>
+          <option value="supported">Supported claim</option>
+          <option value="unsupported">Unsupported claim</option>
+          <option value="custom" hidden>Custom text</option>
+        </select>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="policy">Reference policy</label>
+          <textarea id="policy" rows="6" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label for="answer">Support answer</label>
+          <textarea id="answer" rows="6" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="check" type="button">Check answer</button>
+        <small>Your text stays in this browser.</small>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p id="summary" role="status"></p>
+      <ol id="verdicts"></ol>
+      <noscript>Enable JavaScript to run the checker.</noscript>
+    </section>
+    <footer>The checker matches whole policy statements, so it can miss valid paraphrases.</footer>
+  </main>
+</body>
+</html>
