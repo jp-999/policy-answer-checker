@@ -8,13 +8,20 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-main { max-width: 68rem; margin: auto; padding: 3rem clamp(1rem, 5vw, 3rem) 2rem; }
-header { border-top: 4px solid #592e53; padding: 1.2rem 0 1.75rem; }
-header a { color: #592e53; font-size: .875rem; text-underline-offset: .2em; }
+main { max-width: 68rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem); }
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .65rem 1.5rem;
+  border-top: 4px solid #592e53;
+  padding: 1.15rem 0 1.4rem;
+}
+header a { grid-area: 1 / 2; color: #592e53; font-size: .875rem; text-underline-offset: .2em; }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; }
-h1 { margin: 1.25rem 0 .5rem; font-size: clamp(2.8rem, 8vw, 5rem); line-height: .98; letter-spacing: -.045em; }
+h1 { grid-area: 1 / 1; margin: 0; font-size: clamp(2.5rem, 6vw, 4.15rem); line-height: 1.05; letter-spacing: -.045em; }
 h2 { margin: 0; font-size: 2rem; }
-header p { margin: .8rem 0 0; font-size: 1.12rem; }
+header p { grid-column: 1 / -1; margin: 0; font-size: 1.12rem; }
 .editor { padding: clamp(1rem, 3vw, 1.65rem); background: #fffcf7; border: 1px solid #d9d0c8; border-radius: 1rem; }
 .toolbar, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; }
 .toolbar { margin-bottom: 1.3rem; }
@@ -24,7 +31,7 @@ label { font-size: .92rem; font-weight: 650; }
 select, textarea, button { font: inherit; }
 select, textarea { color: inherit; background: #fffdfa; border: 1px solid #aea2ab; border-radius: .5rem; }
 select { padding: .45rem .7rem; }
-textarea { display: block; width: 100%; min-height: 8.5rem; resize: vertical; padding: .75rem; }
+textarea { display: block; width: 100%; min-height: 7rem; resize: vertical; padding: .75rem; }
 .actions { margin-top: 1.2rem; }
 button { background: #592e53; color: white; padding: .65rem 1.15rem; font-weight: 650; border: 0; border-radius: .5rem; cursor: pointer; }
 button:hover { background: #452041; }
@@ -43,5 +50,7 @@ footer { margin-top: 1.6rem; font-size: .875rem; }
 
 @media (max-width: 40rem) {
   main { padding-top: 1.5rem; }
+  header { display: block; }
+  h1 { margin: .7rem 0 .45rem; }
   .fields { grid-template-columns: 1fr; }
 }
