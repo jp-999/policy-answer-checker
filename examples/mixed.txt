@@ -1,0 +1,1 @@
+Refunds go back to the original payment method. Return shipping is free.
