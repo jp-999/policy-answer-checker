@@ -11,7 +11,8 @@ from typing import Literal
 
 LIST_MARKER = r"(?:[-*•]|\d+[.)])[ \t]+"
 BLOCK_BREAK = re.compile(rf"\n(?:[ \t]*\n|(?=[ \t]*{LIST_MARKER}))")
-SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+")
+# Keep dotted abbreviations such as U.S. and e.g. inside the statement.
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])(?<!\b[A-Za-z]\.[A-Za-z]\.)\s+")
 
 
 @dataclass(frozen=True)
